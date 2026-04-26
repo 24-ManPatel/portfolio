@@ -1,0 +1,62 @@
+Man Patel 
+ +91 7069530165   |   manpatel240406@gmail.com   |   LinkedIn   |   GitHub 
+ Summary 
+ Full-stack developer with hands-on experience building production-grade web applications — from Shopify integrations 
+and e-commerce workflows to ML-powered systems. Passionate about crafting scalable backends and intuitive frontends, 
+with a growing interest in applied machine learning and AI-powered systems. 
+ Education 
+ Ganpat University - ICT   Ahmedabad, India 
+ B.Tech CSE - Big Data Analytics 
+CGPA: 9.25 
+Sept. 2022 – July 2026 
+ Experience 
+ Software Development Intern   Dec. 2025 – Present 
+ Quido Fintech Services Pvt. Ltd.   Ahmedabad, India 
+ –   Building scalable web applications using Django and React, contributing to Shopify integrations and Stripe payment 
+workflows. 
+ –   Developing and maintaining RESTful APIs and TypeScript components, improving code reliability and reducing integration 
+errors across payment and e-commerce modules. 
+ Web Development Intern   June 2024 – July 2024 
+ Synconic Solutions and Services Pvt. Ltd.   Gandhinagar, India 
+ –   Built and deployed a React website with JWT-auth APIs and Tailwind CSS, improving UI responsiveness by 25%. 
+ –   Designed 3+ UI prototypes in Figma and contributed to Django backend development, gaining hands-on full-stack experience 
+across the project lifecycle. 
+ Academic Internships   June 2023 – Mar. 2024 
+ Ganpat University & Karma Foundation   Ahmedabad, India 
+ –   Across three university-led internships: researched cost-efficient home automation (WSRIP), designed a UV-enabled smart 
+dustbin prototype improving hygiene efficiency by 20% (SSRIP), and collected demographic data from 75+ rural families for 
+targeted development programs (Karma Foundation). 
+ Projects 
+ App Success Analyzer   |   Python, Flask, XGBoost, LightGBM, Scikit-learn, MongoDB, Tailwind CSS 
+ –   Built an ML-powered web app predicting mobile app success from key metrics; automated CSV ingestion, cleaning, 
+preprocessing, and EDA using Flask and Pandas, with OTP-based email auth and a MongoDB-backed prediction history 
+system. 
+ –   Trained XGBoost (81%), LightGBM (79.8%), and Random Forest (78.5%) models with dynamic model selection; integrated 
+AI/LLM capabilities for insight generation across features including Arena, Advisor, and Blueprint roadmap pages. 
+ Doc-EMR   |   MongoDB, Express.js, Node.js, React, Tailwind CSS 
+ –   Programmed a full-stack EMR platform enabling doctors to register, search, and manage 100 +   patient records; integrated with 
+an Android app for real-time mobile-based record creation and updates. 
+ –   Built secure REST APIs with Express and MongoDB, and implemented a responsive UI using React and Tailwind CSS, 
+improving cross-device accessibility by 20%. 
+ B’on’ES   |   React, Golang, MongoDB, Tailwind CSS, Three.js, Python 
+ –   Built an e-sports prediction platform with interactive UI, point-based leaderboard, and real-time match tracking; developed a 
+Golang backend with MongoDB and a React/Tailwind CSS frontend with immersive Three.js 3D cursor effects. 
+ –   Implemented a Python scraper using BeautifulSoup and a scheduler to periodically fetch match data and store it into MongoDb 
+atlas cluster. 
+---PAGE---
+Technical Skills 
+ Languages:   Python, JavaScript, TypeScript, Java, R, Golang, HTML 
+ Frameworks & Libraries:   React, Django, Flask, Node.js, Tailwind CSS 
+ Databases & Services:   MySQL, MongoDB, Stripe 
+ Tools & Platforms:   Git/GitHub, AWS, Figma, Postman, Hadoop, IBM SPSS Modeler, Jupyter/Colab 
+ Achievements & Certifications 
+ Academic Rank:   Ranked 2nd in the B.Tech CSE (Big Data Analytics) batch at Ganpat University with a CGPA of 9.25. 
+ Certifications: 
+–   CCNA: Switching, Routing, and Wireless Essentials — Cisco 
+ –   CCNA: Introduction to Networks — Cisco 
+ –   Deep Learning with TensorFlow (ML0120EN) — IBM 
+ –   Python 101 for Data Science (PY0101EN) — IBM 
+ –   MapReduce and Yarn (BD0115EN) — IBM 
+ –   Data Visualization with R (DV0151EN) — BDU 
+ –   NPTEL: The Joy of Computing Using Python — IIT Madras 
+---PAGE---
