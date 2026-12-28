@@ -1,0 +1,68 @@
+/* The canvas paints the sky, the sea and the sand behind all of this. The court
+   is an empty box: its place in the grid decides where the game is drawn. */
+.hobbies { padding: 0; background: var(--path); color: var(--ink); overflow: hidden; }
+.hobbies-scene { position: relative; overflow: hidden; background: var(--water-lit); }
+.hobbies-canvas { position: absolute; left: 0; top: 0; max-width: none; }
+.hobbies-layout { position: relative; display: grid; padding-block: clamp(44px, 9vw, 112px) 28px; }
+.hobbies .section-head { margin-bottom: 0; }
+.hobbies .section-head p { text-wrap: balance; }
+.hobbies-court {
+  height: 324px; margin-top: 8px; cursor: pointer;
+  touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* The name tab on the text box, cut from driftwood. */
+.hobbies-sign {
+  width: fit-content; max-width: calc(100% - 24px); margin: 0 4px; padding: 10px 14px 12px;
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 400; line-height: 1.6;
+  color: #fff8e6; background: var(--tree-trunk);
+  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), inset 0 4px 0 rgb(255 255 255 / 0.18);
+}
+
+.hobbies-talk { touch-action: manipulation; }
+.hobbies-panel { padding: 16px 16px 14px; }
+.hobbies-say { min-height: 3.45em; text-wrap: pretty; }
+.hobbies-controls { margin-top: 12px; display: flex; align-items: center; gap: 18px; }
+.hobbies-button { min-width: 148px; margin-left: 4px; touch-action: manipulation; user-select: none; }
+.hobbies-scene[data-now] .hobbies-button { --face: var(--amber); --label: var(--forest); }
+.hobbies-best { font-size: 1.375rem; color: var(--ink-soft); }
+
+/* ---------- Other hobbies, laid out on the sand ---------- */
+.hobbies-towels { padding-block: 12px clamp(48px, 6vw, 72px); }
+.hobbies-towels > ul { display: flex; flex-wrap: wrap; gap: 28px 24px; }
+.hobbies-towel {
+  --stripe: var(--copper);
+  position: relative; flex: 1 1 240px; padding: 36px 20px 40px;
+  background:
+    linear-gradient(var(--stripe) 0 0) 0 8px / 100% 8px no-repeat,
+    linear-gradient(var(--stripe) 0 0) 0 20px / 100% 4px no-repeat,
+    linear-gradient(var(--stripe) 0 0) 0 calc(100% - 8px) / 100% 8px no-repeat,
+    linear-gradient(var(--stripe) 0 0) 0 calc(100% - 20px) / 100% 4px no-repeat,
+    var(--paper);
+}
+.hobbies-towel:nth-child(even) { --stripe: var(--moss); }
+/* Fringe at both ends */
+.hobbies-towel::before, .hobbies-towel::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 4px;
+  background: repeating-linear-gradient(90deg, var(--paper) 0 4px, transparent 4px 8px);
+}
+.hobbies-towel::before { top: -4px; }
+.hobbies-towel::after { bottom: -4px; }
+.hobbies-towel h3 { font-family: var(--font-display); font-size: 0.75rem; font-weight: 400; line-height: 1.6; }
+.hobbies-towel li {
+  margin-top: 8px; padding-top: 8px; border-top: 4px solid var(--cream);
+  font-family: var(--font-dialog); font-size: 1.4375rem; line-height: 1.15; overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .hobbies-court { height: 420px; }
+  .hobbies-towel { max-width: 372px; }
+}
+@media (min-width: 860px) {
+  .hobbies-layout {
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 32px; padding-bottom: 48px;
+  }
+  .hobbies-court { grid-area: 1 / 2 / 3 / 3; height: 520px; margin-top: -40px; }
+  .hobbies-talk { align-self: end; }
+}

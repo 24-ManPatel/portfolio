@@ -1,45 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Man Patel — Trainer Card</title>
-  <meta name="description" content="Man Patel — Full-stack developer & aspiring AI/ML engineer. A retro monster-trainer portfolio showing projects, internships, and skills."/>
-  <meta property="og:title" content="Man Patel — Trainer Card"/>
-  <meta property="og:description" content="A retro monster-trainer portfolio — full-stack developer building AI, web, and fintech projects."/>
-  <meta property="og:type" content="website"/>
-  <meta name="twitter:card" content="summary"/>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23B4541F' stroke='%231F2E1D' stroke-width='2.5'/><path d='M3 16 h26' stroke='%231F2E1D' stroke-width='2.5'/><circle cx='16' cy='16' r='4.5' fill='%23F4E7C5' stroke='%231F2E1D' stroke-width='2'/></svg>"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Man Patel · Software Developer (Django, React, AWS, Shopify)</title>
+  <meta name="description" content="Man Patel is a backend-focused software developer in Ahmedabad, India, building Shopify apps with Django, React and AWS at Quido Fintech. Explore the work as a small pixel town.">
+  <meta name="theme-color" content="#1f2e1d">
+  <link rel="canonical" href="https://24-manpatel.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://24-manpatel.github.io/portfolio/">
+  <meta property="og:title" content="Man Patel · Software Developer">
+  <meta property="og:description" content="Backend-focused developer: Django, React, AWS and Shopify. Walk around the town to see the work.">
+  <meta property="og:image" content="https://24-manpatel.github.io/portfolio/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%231f2e1d' d='M0 0h16v16H0z'/><path fill='%23e8b03c' d='M2 3h3v10H2zM11 3h3v10h-3zM5 5h2v3H5zM9 5h2v3H9zM7 7h2v3H7z'/></svg>">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="assets/app.css?v=b119842a">
 
-  <!-- Tailwind (play CDN, fine for prototype) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- React + Babel -->
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="styles.css"/>
+  <script>
+    /* Set the saved colours before the first paint. */
+    try { document.documentElement.dataset.region = localStorage.getItem("cd.region") || "meadow"; } catch (e) {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Man Patel",
+    "jobTitle": "Software Developer",
+    "worksFor": { "@type": "Organization", "name": "Quido Fintech Services Pvt. Ltd." },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Ganpat University" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" },
+    "url": "https://24-manpatel.github.io/portfolio/",
+    "sameAs": ["https://github.com/24-ManPatel", "https://linkedin.com/in/man-patel-24j06y2004"]
+  }
+  </script>
 </head>
 <body>
-  <div id="root"></div>
-
-  <!-- Data first -->
-  <script src="data.js?v=3"></script>
-
-  <!-- Components -->
-  <script type="text/babel" src="components/IntroDialog.jsx?v=3" data-intro-v2></script>
-  <script type="text/babel" src="components/TrainerCard.jsx?v=3"></script>
-  <script type="text/babel" src="components/TeamSection.jsx?v=3"></script>
-  <script type="text/babel" src="components/BadgeCase.jsx?v=3"></script>
-  <script type="text/babel" src="components/Extras.jsx?v=3"></script>
-  <script type="text/babel" src="components/RegionSwitcher.jsx?v=3"></script>
-  <script type="text/babel" src="components/RecruiterMode.jsx?v=3"></script>
-  <script type="text/babel" src="components/App.jsx?v=3"></script>
+  <!-- Shown until the app loads, and to visitors without JavaScript. -->
+  <div id="root">
+    <main class="wrap section">
+      <h1>Man Patel</h1>
+      <p>Backend-focused software developer at Quido Fintech, working with Django, React, AWS and Shopify.</p>
+      <p><a href="Man_Patel_Resume.pdf">Résumé (PDF)</a> · <a href="https://github.com/24-ManPatel">GitHub</a> · <a href="https://linkedin.com/in/man-patel-24j06y2004">LinkedIn</a></p>
+    </main>
+  </div>
+  <script src="data.js?v=1704b10a"></script>
+  <script src="assets/app.js?v=5b49e638"></script>
 </body>
 </html>
