@@ -15,7 +15,7 @@ export function usedIn(tool) {
     .filter((job) => job.tools.includes(tool))
     .map((job) => ({ id: job.id, label: job.short, section: "work" }));
   const projects = DATA.projects
-    .filter((project) => project.tools.includes(tool))
+    .filter((project) => project.tools.includes(tool) || project.also?.includes(tool))
     .map((project) => ({ id: project.id, label: project.name, section: "projects" }));
   // Two roles at the same company are one place.
   const seen = new Set();

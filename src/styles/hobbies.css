@@ -29,10 +29,10 @@
 
 /* ---------- Other hobbies, laid out on the sand ---------- */
 .hobbies-towels { padding-block: 12px clamp(48px, 6vw, 72px); }
-.hobbies-towels > ul { display: flex; flex-wrap: wrap; gap: 28px 24px; }
+.hobbies-towels > ul { display: grid; gap: 20px; }
 .hobbies-towel {
   --stripe: var(--copper);
-  position: relative; flex: 1 1 240px; padding: 36px 20px 40px;
+  position: relative; display: flex; align-items: center; gap: 18px; padding: 36px 18px;
   background:
     linear-gradient(var(--stripe) 0 0) 0 8px / 100% 8px no-repeat,
     linear-gradient(var(--stripe) 0 0) 0 20px / 100% 4px no-repeat,
@@ -49,14 +49,11 @@
 .hobbies-towel::before { top: -4px; }
 .hobbies-towel::after { bottom: -4px; }
 .hobbies-towel h3 { font-family: var(--font-display); font-size: 0.75rem; font-weight: 400; line-height: 1.6; }
-.hobbies-towel li {
-  margin-top: 8px; padding-top: 8px; border-top: 4px solid var(--cream);
-  font-family: var(--font-dialog); font-size: 1.4375rem; line-height: 1.15; overflow-wrap: anywhere;
-}
+.hobbies-towel svg { flex: none; }
+.hobbies-towel p { margin-top: 6px; font-family: var(--font-dialog); font-size: 1.4375rem; line-height: 1.1; text-wrap: pretty; }
 
 @media (min-width: 560px) {
   .hobbies-court { height: 420px; }
-  .hobbies-towel { max-width: 372px; }
 }
 @media (min-width: 860px) {
   .hobbies-layout {
@@ -65,4 +62,14 @@
   }
   .hobbies-court { grid-area: 1 / 2 / 3 / 3; height: 520px; margin-top: -40px; }
   .hobbies-talk { align-self: end; }
+}
+/* Three and two, then all five in a row. */
+@media (min-width: 700px) {
+  .hobbies-towels > ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .hobbies-towel { grid-column: span 2; flex-direction: column; align-items: flex-start; }
+  .hobbies-towel:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 1100px) {
+  .hobbies-towels > ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hobbies-towel, .hobbies-towel:nth-child(n + 4) { grid-column: auto; }
 }

@@ -6,7 +6,8 @@ A walkable pixel town, live at https://24-manpatel.github.io/portfolio/
 
 Your facts are in [`data.js`](data.js): roles, projects, skills, certifications, hobbies, dialogue and battle text. Edit it, commit, done. "Used in" lists and counts update themselves.
 
-- **Hobbies:** add entries to any `lines: []` list and that group appears.
+- **Hobbies:** edit the `hobbies` list. The first one is the playable court.
+- **Projects:** `steps` and `facts` are what the cards show. `tools` and `bullets` also print on the résumé page.
 - **Avatar:** put a square image in this folder and set `avatar: "avatar.png"`.
 - **Project link:** set `repo` on a project to show its "View the code" button.
 - **New job title or company:** also update the title, description and fallback text in `index.html`, which search engines and link previews read.

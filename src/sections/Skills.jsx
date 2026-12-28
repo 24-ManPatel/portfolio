@@ -431,7 +431,7 @@ function Index() {
       <div className="skills-dex-tools">
         <div className="skills-search">
           <Icon name="search" />
-          <input ref={input} type="text" value={query} aria-label="Search the skills" placeholder="Try React or Quido"
+          <input ref={input} type="text" value={query} aria-label="Search the skills" placeholder="Try React or CNN"
             autoComplete="off" autoCapitalize="off" spellCheck="false" enterKeyHint="search"
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => { if (event.key === "Escape") setQuery(""); }} />
@@ -498,7 +498,7 @@ export function Skills() {
   return (
     <section id="skills" className="section">
       <div className="wrap">
-        <SectionHead title="Skills">Six tools from my jobs and projects. Flip a card to see what I’ve done with it.</SectionHead>
+        <SectionHead title="Skills">Six tools from my jobs and projects, then everything else, including machine learning and neural networks. Flip a card to see what I’ve done with it.</SectionHead>
         <Team />
         <Index />
       </div>
