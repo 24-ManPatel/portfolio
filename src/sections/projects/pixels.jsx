@@ -63,17 +63,6 @@ export function useLive(ref) {
   return onScreen && shown;
 }
 
-/* Calls `tick` every `ms` while `active`. */
-export function useTicker(active, ms, tick) {
-  const latest = useRef(tick);
-  latest.current = tick;
-  useEffect(() => {
-    if (!active) return undefined;
-    const timer = setInterval(() => latest.current(), ms);
-    return () => clearInterval(timer);
-  }, [active, ms]);
-}
-
 export function Tools({ names }) {
   return (
     <ul className="tags" aria-label="Tools">

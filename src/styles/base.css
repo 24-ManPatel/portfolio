@@ -87,7 +87,7 @@ body {
   font-variant-ligatures: none; /* the pixel font squashes "ffi" into one cell */
   padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
 }
-h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, h5, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
