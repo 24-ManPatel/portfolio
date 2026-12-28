@@ -4,11 +4,12 @@ A walkable pixel town, live at https://24-manpatel.github.io/portfolio/
 
 ## Change the words
 
-Everything written on the site is in [`data.js`](data.js): roles, projects, skills, certifications, hobbies, dialogue and battle text. Edit it, commit, done. "Used in" lists and counts update themselves.
+Your facts are in [`data.js`](data.js): roles, projects, skills, certifications, hobbies, dialogue and battle text. Edit it, commit, done. "Used in" lists and counts update themselves.
 
 - **Hobbies:** add entries to any `lines: []` list and that group appears.
 - **Avatar:** put a square image in this folder and set `avatar: "avatar.png"`.
 - **Project link:** set `repo` on a project to show its "View the code" button.
+- **New job title or company:** also update the title, description and fallback text in `index.html`, which search engines and link previews read.
 - **Résumé PDF:** replace `Man_Patel_Resume.pdf` and keep the file name.
 
 ## Change the design or behaviour

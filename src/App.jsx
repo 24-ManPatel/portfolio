@@ -14,7 +14,12 @@ import { Contact } from "./sections/Contact.jsx";
 /* Links shared before the redesign still land in the right place. */
 const MOVED = { team: "skills", dex: "skills", badges: "work", trophies: "awards", "secret-base": "hobbies" };
 
-const currentHash = () => decodeURIComponent(window.location.hash.slice(1));
+function currentHash() {
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  // Swapped without a navigation, so the browser does not start a scroll of its own.
+  if (MOVED[hash]) window.history.replaceState(null, "", `#${MOVED[hash]}`);
+  return MOVED[hash] || hash;
+}
 
 export default function App() {
   const [hash, setHash] = useState(currentHash);
@@ -22,11 +27,25 @@ export default function App() {
   const left = useRef({ hash: "", y: 0 }); // where the reader was before opening the résumé
 
   useEffect(() => {
-    const moved = MOVED[currentHash()];
-    if (moved) window.location.replace(`#${moved}`);
     const update = () => setHash(currentHash());
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
+  }, []);
+
+  /* Fonts arriving late push a directly linked section out of place, and Safari does not
+     correct for it. Line it up again, unless the visitor has already started moving. */
+  useEffect(() => {
+    if (!currentHash() || !document.fonts) return undefined;
+    const gestures = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let settled = false;
+    const settle = () => { settled = true; gestures.forEach((name) => window.removeEventListener(name, settle)); };
+    gestures.forEach((name) => window.addEventListener(name, settle, { passive: true }));
+    document.body.getBoundingClientRect(); // lays the page out, which is what requests the fonts
+    document.fonts.ready.then(() => {
+      if (!settled) document.getElementById(currentHash())?.scrollIntoView({ behavior: "instant" });
+      settle();
+    });
+    return settle;
   }, []);
 
   /* R opens and closes the résumé. Ctrl+R and Cmd+R must stay "refresh". */

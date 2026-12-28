@@ -163,7 +163,7 @@ window.PORTFOLIO = {
       moves: [
         "Backend services for a suite of Shopify apps",
         "Migration scripts for access tokens",
-        "Integrations tied into Stripe payment workflows",
+        "Shopify integrations, alongside Stripe payment work",
       ],
     },
     {

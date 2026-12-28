@@ -134,7 +134,7 @@ export function Battle() {
   return (
     <section id="battle" className="section section--dark">
       <div className="wrap">
-        <SectionHead title="Tech battle">Real problems from my work and projects. Pick the tool that solved each one.</SectionHead>
+        <SectionHead title="Tech battle">Problems based on my work and projects. Pick the tool that fits each one.</SectionHead>
         <div className="battle-console on-dark" ref={console_}>
           <div className="battle-bar">
             <span>{status}</span>
