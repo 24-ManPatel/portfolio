@@ -1,6 +1,6 @@
 # Man Patel's portfolio
 
-A walkable pixel town, live at https://24-manpatel.github.io/portfolio/
+A walkable pixel town, live at https://portfolio.manpatel.io/
 
 ## Change the words
 
