@@ -17,12 +17,12 @@ export function Resume() {
   const { profile, education, experience, projects, resumeSkills, certifications } = DATA;
   return (
     <div className="cv-page">
-      <div className="cv-bar on-dark">
-        <a className="btn btn--paper btn--small" href="#town">Back to the town</a>
+      <nav className="cv-bar on-dark" aria-label="Résumé">
+        <a className="btn btn--paper btn--small" href="#town">Back<span className="cv-long"> to the town</span></a>
         <a className="btn btn--amber btn--small" href={profile.resumePdf} download>
           <Icon name="download" size={12} />Download PDF
         </a>
-      </div>
+      </nav>
       <main className="cv">
         <h1>{profile.name}</h1>
         <p className="cv-contact">

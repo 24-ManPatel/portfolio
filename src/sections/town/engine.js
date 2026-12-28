@@ -191,7 +191,7 @@ export function createTown(canvas, { signs, night, reduced, spot, intro, on }) {
      each other; when there is no room the farthest ones hide until they are focused. */
   const placed = Object.fromEntries(Object.keys(BUILDINGS).map((key) => [key, { y: null, slide: 0 }]));
   function placeSigns(camX, camY, dt) {
-    const { zoom, width, safe, boxTop, plate, menu, compact, widths } = screen;
+    const { zoom, width, safe, boxTop, plate, menu, widths } = screen;
     const [mx, my] = position();
     const manBox = {
       left: (mx - camX) * zoom - 4, right: (mx - camX + TILE) * zoom + 4,
@@ -220,6 +220,7 @@ export function createTown(canvas, { signs, night, reduced, spot, intro, on }) {
     }).sort((a, b) => a.rank - b.rank);
 
     const visiting = wanted.find((sign) => sign.key === atDoor)?.area; // keep the view of it clear
+    const facades = wanted.filter((sign) => sign.here).map((sign) => sign.area);
     const taken = [];
     const perSide = { left: 0, middle: 0, right: 0 };
     for (const sign of wanted) {
@@ -238,15 +239,16 @@ export function createTown(canvas, { signs, night, reduced, spot, intro, on }) {
       const wish = { x: clamp(sign.x, left, right), y: clamp(sign.y, low, high) };
 
       // The nearest free height in one column, or nothing.
-      const findRoom = (x) => {
+      const findRoom = (x, offFacades) => {
         const side = x < middle[0] - 50 ? "left" : x > middle[0] + 50 ? "right" : "middle";
-        if (sign.key !== focused && !sign.here && perSide[side] >= (compact ? 2 : 3)) return null;
+        if (sign.key !== focused && !sign.here && perSide[side] >= 3) return null;
         for (let step = 0; step <= 200; step += 4) for (const y of step ? [wish.y + step, wish.y - step] : [wish.y]) {
           if (y < low || y > high) continue;
           const reach = { left: x - w / 2 - 4, right: x + w / 2 + 4, top: y - SIGN_H / 2, bottom: y + SIGN_H / 2 };
           const plank = { left: x - w / 2 - 6, right: x + w / 2 + 6, top: y - 18, bottom: y + 18 };
           if (taken.some((other) => overlap(reach, other)) || solid.some((panel) => overlap(plank, panel))) continue;
           if (!sign.here && visiting && overlap(plank, visiting)) continue;
+          if (offFacades && facades.some((area) => overlap(plank, area))) continue;
           taken.push(reach);
           perSide[side]++;
           return { x, y };
@@ -254,8 +256,10 @@ export function createTown(canvas, { signs, night, reduced, spot, intro, on }) {
         return null;
       };
       // On the smallest screens there may be no room above Man, so an arrow from the middle can move to a side.
-      let spot = findRoom(wish.x);
-      if (!sign.here && Math.abs(wish.x - middle[0]) <= 50) spot = spot || findRoom(left) || findRoom(right);
+      const columns = !sign.here && Math.abs(wish.x - middle[0]) <= 50 ? [wish.x, left, right] : [wish.x];
+      const search = (offFacades) => columns.reduce((found, x) => found || findRoom(x, offFacades), null);
+      // An arrow drawn on another building reads as that building's name, so that is the last resort.
+      let spot = (!sign.here && search(true)) || search(false);
       const memory = placed[sign.key];
       if (!spot) {
         element.dataset.state = "hidden";
@@ -360,7 +364,7 @@ export function createTown(canvas, { signs, night, reduced, spot, intro, on }) {
       canvas.style.height = `${h * zoom}px`;
       ctx.imageSmoothingEnabled = false;
       const first = !screen;
-      screen = { width, height, zoom, plate, menu, widths, compact: width < 700, boxTop: box.top - 4, safe: findSafe({ width, plate, box }) };
+      screen = { width, height, zoom, plate, menu, widths, boxTop: box.top - 4, safe: findSafe({ width, plate, box }) };
       if (first) for (const side of Object.keys(safeNow)) safeNow[side] = screen.safe[side] / zoom;
       lastDraw = 0;
       refresh();

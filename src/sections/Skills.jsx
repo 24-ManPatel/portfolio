@@ -220,7 +220,7 @@ function Card({ card }) {
     const y = (event.clientY - box.top) / box.height;
     body.current.style.setProperty("--lean-x", Math.round((x - 0.5) * 4));
     body.current.style.setProperty("--lean-y", Math.round((y - 0.5) * 4));
-    showFoil(Math.round(((x * box.width + y * box.height) / 4) / 4) * 4);
+    if (!flipped) showFoil(Math.round(((x * box.width + y * box.height) / 4) / 4) * 4);
   };
   const settle = () => {
     body.current.style.removeProperty("--lean-x");
@@ -376,7 +376,7 @@ function Entry({ skill, onClose }) {
           <ul className="skills-certs">{skill.cert.split("), ").map((cert, i, all) => <li key={cert}>{cert}{i < all.length - 1 && ")"}</li>)}</ul>
         </div>
       )}
-      {empty && <p className="skills-entry-text">In the toolkit. Not listed against a job or project here.</p>}
+      {empty && <p className="skills-entry-text">Part of my toolkit.</p>}
     </div>
   );
 }

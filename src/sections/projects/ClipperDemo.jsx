@@ -165,7 +165,7 @@ export function ClipperDemo() {
               const clip = sim.queue[slot];
               if (!clip) return <span key={`empty-${slot}`} className="projects-slot" />;
               return (
-                <button key={clip} type="button" className="projects-clip" aria-label={`Approve clip ${clip}`}
+                <button key={clip} type="button" className="projects-clip" aria-label={`Approve clip ${clip}: ${pick(CAPTIONS, clip)}`}
                   onClick={() => { sfx("select"); send({ type: "approve", clip }); }}>
                   <Art w={16} h={28} px={wide ? 4 : 3} blocks={clipArt(clip)} />
                   <Icon name="check" size={12} />

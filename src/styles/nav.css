@@ -44,14 +44,14 @@
 
 .tabbar {
   position: fixed; z-index: 50; inset: auto 0 0;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--forest); box-shadow: 0 -4px 0 var(--amber);
 }
 .tabbar a {
   height: var(--tabbar-h);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  font-family: var(--font-dialog); font-size: 1.125rem; line-height: 1;
+  font-family: var(--font-dialog); font-size: clamp(1rem, 4.6vw, 1.1875rem); line-height: 1;
   color: var(--cream-deep); text-decoration: none;
 }
 .tabbar a[aria-current] { background: var(--moss); color: #fff; }

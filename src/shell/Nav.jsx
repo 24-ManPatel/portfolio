@@ -13,12 +13,13 @@ const LINKS = [
   { id: "hobbies", label: "Hobbies" },
   { id: "contact", label: "Contact" },
 ];
-/* A thumb reaches five tabs comfortably. The rest are a short scroll away. */
+/* What a recruiter needs is one tap away. Battle and Hobbies are signposted in the town. */
 const TABS = [
   { id: "town", label: "Town", icon: "town" },
   { id: "work", label: "Work", icon: "work" },
   { id: "projects", label: "Projects", icon: "projects" },
   { id: "skills", label: "Skills", icon: "skills" },
+  { id: "awards", label: "Awards", icon: "awards" },
   { id: "contact", label: "Contact", icon: "mail" },
 ];
 

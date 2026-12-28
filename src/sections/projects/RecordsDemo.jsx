@@ -1,7 +1,7 @@
 /* Doc-EMR in miniature: search the list, or add a record from the phone and watch it arrive.
    Every patient here is made up. */
 import { useEffect, useRef, useState } from "react";
-import { Icon, useApp, useReducedMotion } from "../../ui/kit.jsx";
+import { Icon, useApp, useMedia, useReducedMotion } from "../../ui/kit.jsx";
 import { Console } from "./Console.jsx";
 
 const PATIENTS = [
@@ -26,6 +26,7 @@ const TRAVEL = 480;
 export function RecordsDemo() {
   const { sfx } = useApp();
   const reduced = useReducedMotion();
+  const beside = useMedia("(min-width: 620px)"); // the phone sits next to the list, not under it
   const [query, setQuery] = useState("");
   const [sent, setSent] = useState(0); // records that reached the list
   const [sending, setSending] = useState(false);
@@ -55,7 +56,11 @@ export function RecordsDemo() {
     setSending(sent + (sending ? 1 : 0) < ON_PHONE.length);
   };
 
-  const records = [...ON_PHONE.slice(0, sent).reverse(), ...PATIENTS];
+  // New records land where the eye already is: on top, or at the end nearest the phone below.
+  const arrived = ON_PHONE.slice(0, sent);
+  const records = beside
+    ? [...arrived.reverse(), ...PATIENTS]
+    : [...PATIENTS.slice(0, ROWS - sent), ...arrived, ...PATIENTS.slice(ROWS - sent)];
   const wanted = query.trim().toLowerCase();
   const found = records.filter((record) => record.join(" ").toLowerCase().includes(wanted));
   const shown = found.slice(0, ROWS);

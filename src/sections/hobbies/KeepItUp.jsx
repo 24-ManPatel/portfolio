@@ -22,6 +22,7 @@ const verdict = (count) =>
 export function KeepItUp({ sign, children }) {
   const { sfx, region } = useApp();
   const reduced = useReducedMotion();
+  const touch = useMedia("(pointer: coarse)");
   const small = useMedia("(max-width: 599px)");
   const scale = small ? 3 : 4;
 
@@ -154,7 +155,7 @@ export function KeepItUp({ sign, children }) {
           {sign && <h3 className="hobbies-sign">{sign}</h3>}
           <div className="frame dialog hobbies-panel">
             <p className="hobbies-say">
-              {phase === "ready" && "I’ll do the running. You do the timing: tap, click or press Space as the ball comes down."}
+              {phase === "ready" && `I’ll do the running. You do the timing: ${touch ? "tap" : "click or press Space"} as the ball comes down.`}
               {phase === "rally" && (word || "Up it goes. Wait for it to drop.")}
               {phase === "over" && `${count} in a row. ${record ? "That’s your best yet." : verdict(count)}`}
             </p>

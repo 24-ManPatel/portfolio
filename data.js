@@ -281,7 +281,7 @@ window.PORTFOLIO = {
         ],
       },
       hiring: {
-        lines: ["Good timing. I joined Quido as an intern and became a Software Developer in May 2026. Django, React, AWS and Shopify are my daily tools."],
+        lines: ["Good timing. I joined Quido as an intern and became a Software Developer in May 2026. I work with Django, React, AWS and the Shopify APIs."],
         choices: [
           { label: "Read my résumé", do: "resume" },
           { label: "See my experience", go: "work" },
@@ -299,7 +299,8 @@ window.PORTFOLIO = {
         ],
       },
       walk: {
-        lines: ["Take a walk, then. Tap a building and I’ll head over, or steer me with the arrow keys."],
+        lines: ["Take a walk, then. Click a building and I’ll head over, or steer me with the arrow keys."],
+        touchLines: ["Take a walk, then. Tap a building and I’ll head over."],
         choices: [
           { label: "Start walking", do: "walk" },
           { label: "Back", to: "hello" },
@@ -309,10 +310,10 @@ window.PORTFOLIO = {
     buildings: {
       work: { sign: "WORK", line: "My office. Two roles at Quido Fintech, and the internships that got me there." },
       projects: { sign: "PROJECTS", line: "The workshop. Three builds, each with a small demo you can poke at." },
-      skills: { sign: "SKILLS", line: "The library. Every tool I use, and where I’ve actually used it." },
+      skills: { sign: "SKILLS", line: "The library. Every tool on my résumé, and the jobs and projects behind the starred ones." },
       battle: { sign: "BATTLE", line: "The arena. Pick a tool, beat the bug. You’ll do fine." },
       awards: { sign: "AWARDS", line: "The hall. Seven certifications and a second-place finish in my batch." },
-      hobbies: { sign: "HOBBIES", line: "The court. Volleyball first, everything else after." },
+      hobbies: { sign: "HOBBIES", line: "The court. Volleyball. Come keep a rally going." },
       contact: { sign: "CONTACT", line: "The post office. My inbox is open." },
     },
   },

@@ -1,5 +1,6 @@
 /* The quick-read page: plain, printable, no game. */
 .cv-page { background: #fff; min-height: 100vh; }
+body:has(.cv-page) { padding-bottom: 0; } /* no tab bar here */
 .cv-bar {
   position: sticky; top: 0; z-index: 10; background: var(--forest); padding: 8px 16px;
   display: flex; justify-content: space-between; gap: 12px;
@@ -23,6 +24,8 @@
 .cv dd { display: inline; }
 .cv dl > div { margin-top: 6px; }
 @media (max-width: 599px) {
+  .cv-long { display: none; }
+  .cv-contact { display: grid; grid: auto auto / auto-flow auto; justify-content: start; }
   .cv-entry header { grid-template-columns: 1fr; }
   .cv-entry header > * { text-align: left !important; }
 }

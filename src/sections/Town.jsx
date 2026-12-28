@@ -45,7 +45,7 @@ function TitlePlate({ plateRef }) {
 }
 
 /* What the text box says. `at`: a conversation node, a building's door, or out walking. */
-function wordsFor(talk, touch) {
+function wordsFor(talk, touch, reduced) {
   if (talk.at === "door") {
     return { lines: [town.buildings[talk.id].line], choices: [{ label: "Go in", go: talk.id }, { label: "Keep walking", do: "walk" }] };
   }
@@ -55,7 +55,11 @@ function wordsFor(talk, touch) {
       choices: [{ label: "Talk to Man", to: town.start, back: true }],
     };
   }
-  return town.nodes[talk.id];
+  const node = town.nodes[talk.id];
+  if (touch && node.touchLines) return { ...node, lines: node.touchLines };
+  // Lines do not run on by themselves with reduced motion, so greet and ask in one go.
+  if (reduced && talk.turn === 0) return { ...node, lines: [`${node.lines[0]} ${node.lines.at(-1)}`] };
+  return node;
 }
 
 export function Town() {
@@ -189,7 +193,7 @@ export function Town() {
     return [event.clientX - corner.left, event.clientY - corner.top];
   };
 
-  const { lines, choices } = wordsFor(talk, touch);
+  const { lines, choices } = wordsFor(talk, touch, reduced);
   const greeting = talk.turn === 0;
   return (
     <section id="town" ref={section} aria-labelledby="town-title">
