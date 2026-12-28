@@ -1,0 +1,94 @@
+/* ---------- Diploma and cup, standing on one shelf ---------- */
+.awards-shelf { position: relative; display: grid; gap: 24px; align-items: end; padding-bottom: 28px; }
+.awards-shelf::after { /* the plank */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px;
+  background: var(--tree-trunk);
+  box-shadow: inset 0 4px 0 rgb(255 255 255 / 0.22), inset 0 -4px 0 rgb(0 0 0 / 0.3), 0 4px 0 var(--cream-dark);
+}
+.awards-diploma { position: relative; padding: 24px 20px; }
+.awards-seal { display: none; position: absolute; right: 32px; bottom: 24px; width: 96px; height: 138px; }
+.awards-diploma h3 {
+  font-family: var(--font-display); font-weight: 400; line-height: 1.5; text-wrap: balance;
+  font-size: clamp(1rem, 0.75rem + 1vw, 1.375rem);
+}
+.awards-diploma p { font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1.2; }
+.awards-diploma .awards-school { margin-top: 12px; font-size: 1.625rem; }
+.awards-diploma dl { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px 20px; font-family: var(--font-dialog); }
+.awards-diploma dt { font-size: 1.1875rem; line-height: 1.1; color: var(--ink-soft); }
+.awards-diploma dd { font-size: 1.625rem; line-height: 1.2; }
+
+.awards-trophy { display: flex; align-items: flex-end; gap: 16px; }
+.awards-cup { width: 132px; height: 126px; flex: none; }
+.awards-plaque {
+  margin-bottom: 16px; padding: 10px 12px;
+  font-family: var(--font-dialog); font-size: 1.3125rem; line-height: 1.15; text-wrap: balance;
+  background: var(--cream-deep); box-shadow: inset 0 0 0 4px var(--cream-dark);
+}
+
+/* ---------- Badge case ---------- */
+.awards-case {
+  margin: clamp(40px, 6vw, 64px) 4px 4px;
+  color: var(--cream); background: var(--velvet);
+  box-shadow: 0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink);
+}
+.awards-lid {
+  padding: 20px; border: 8px solid var(--tree-trunk); border-bottom-width: 12px;
+  background: var(--velvet-deep);
+}
+.awards-lid h3 { font-family: var(--font-display); font-size: clamp(0.875rem, 0.8rem + 0.5vw, 1.125rem); font-weight: 400; line-height: 1.5; }
+.awards-lid p { margin-top: 8px; font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1.2; text-wrap: pretty; }
+.awards-tray { position: relative; padding: 24px 16px; border: 8px solid var(--tree-trunk); border-top: 0; display: grid; gap: 32px 20px; }
+/* Hinges, across the gap between lid and tray */
+.awards-tray::before, .awards-tray::after {
+  content: ""; position: absolute; top: -16px; width: 40px; height: 20px;
+  background: var(--amber); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.3), inset 0 4px 0 rgb(255 255 255 / 0.35);
+}
+.awards-tray::before { left: 12%; }
+.awards-tray::after { right: 12%; }
+
+.awards-issuer h4 {
+  width: fit-content; margin-bottom: 16px; padding: 6px 10px;
+  font-family: var(--font-display); font-size: 0.625rem; font-weight: 400; line-height: 1.4;
+  color: var(--forest); background: var(--amber-soft); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+}
+.awards-issuer ul { display: grid; gap: 20px; }
+.awards-issuer li { display: flex; align-items: center; gap: 16px; }
+.awards-issuer li p { line-height: 1.35; text-wrap: pretty; }
+.awards-issuer li span { display: block; font-family: var(--font-dialog); font-size: 1.1875rem; line-height: 1.3; color: var(--cream-dark); }
+.awards-badge { flex: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.awards-badge canvas { width: 84px; height: 84px; filter: drop-shadow(4px 4px 0 var(--velvet-deep)); }
+
+.awards-count { align-self: end; font-family: var(--font-dialog); font-size: 1.25rem; line-height: 1.2; }
+.awards-count > div { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.awards-count i { width: 16px; height: 16px; background: var(--velvet-deep); box-shadow: inset 0 0 0 4px var(--cream-dark); }
+.awards-count i.is-done { background: var(--amber); box-shadow: inset 0 0 0 4px var(--amber-soft); }
+.awards-count [role="status"] { font-size: 1.625rem; }
+.awards-count p:last-child { min-height: 2.4em; }
+
+@media (min-width: 640px) {
+  .awards-seal { display: block; }
+  .awards-diploma > :not(svg) { padding-right: 120px; }
+  .awards-diploma dl { gap: 12px 40px; }
+  .awards-tray { padding: 32px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .awards-issuer { grid-column: span min(var(--span), 2); }
+  .awards-issuer ul { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .awards-issuer li { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .awards-badge canvas { width: 112px; height: 112px; }
+}
+@media (min-width: 860px) {
+  .awards-shelf { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; padding-inline: 28px; }
+  .awards-diploma { padding: 32px; }
+  .awards-trophy { flex-direction: column; align-items: center; gap: 0; }
+  .awards-cup { width: 220px; height: 210px; }
+  .awards-plaque { margin: 0; width: 100%; padding: 14px 16px 18px; text-align: center; }
+}
+@media (min-width: 1000px) {
+  .awards-tray { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .awards-issuer { grid-column: span var(--span); }
+  .awards-issuer ul { grid-template-columns: repeat(var(--span), minmax(0, 1fr)); gap: 20px; }
+}
+@media (max-width: 359px) {
+  .awards-cup { width: 88px; height: 84px; }
+  .awards-tray { padding-inline: 12px; }
+  .awards-issuer li { gap: 12px; }
+}

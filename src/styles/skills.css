@@ -1,0 +1,182 @@
+/* ---------- The six cards ----------
+   Card colours (--c-*) come from each tool's logo and are set in Skills.jsx. */
+.skills-cards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  gap: clamp(20px, 2.6vw, 32px);
+}
+.skills-card { display: grid; }
+.skills-card-body {
+  --shift-x: calc(var(--lean-x, 0) * 2px); --shift-y: calc(var(--lean-y, 0) * 2px);
+  display: grid; margin: 4px;
+  transform: translate(var(--shift-x), var(--shift-y));
+}
+.skills-card-turn {
+  position: relative; display: grid;
+  background: var(--c-plate); color: var(--ink);
+  /* The far edges get thicker as the card leans */
+  box-shadow:
+    0 -4px 0 var(--c-edge), 0 4px 0 var(--c-edge), -4px 0 0 var(--c-edge), 4px 0 0 var(--c-edge),
+    calc(var(--shift-x) * -2) calc(var(--shift-y) * -2) 0 4px var(--c-edge),
+    inset 4px 4px 0 var(--c-lit), inset -4px -4px 0 var(--c-shade);
+}
+.skills-foil { position: absolute; inset: 0; z-index: 1; overflow: hidden; opacity: 0.62; pointer-events: none; }
+.skills-foil canvas { width: 400px; height: 560px; max-width: none; }
+.skills-flip { position: absolute; inset: 0; z-index: 3; touch-action: manipulation; }
+.skills-face { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; padding: 18px; }
+.skills-face[data-hidden] { visibility: hidden; }
+.skills-face > :not(.skills-art), .skills-art > :last-child { position: relative; z-index: 2; }
+
+.skills-face h3 {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 400; line-height: 1.3;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+}
+.skills-job { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1.1; margin-top: 4px; }
+.skills-art {
+  position: relative; overflow: hidden; flex: 1; min-height: 168px; margin: 14px 4px 16px;
+  display: grid; place-items: center; background: var(--c-deep);
+  box-shadow: 0 -4px 0 var(--c-edge), 0 4px 0 var(--c-edge), -4px 0 0 var(--c-edge), 4px 0 0 var(--c-edge);
+}
+.skills-backdrop {
+  position: absolute; left: 50%; top: 50%; width: 384px; height: 288px; max-width: none;
+  margin: -144px 0 0 -192px;
+  transform: translate(calc(var(--shift-x) * -2), calc(var(--shift-y) * -2));
+}
+.skills-art > :last-child {
+  --o: var(--c-edge);
+  transform: translate(calc(var(--shift-x) * 2), calc(var(--shift-y) * 2));
+  filter: drop-shadow(4px 0 0 var(--o)) drop-shadow(-4px 0 0 var(--o)) drop-shadow(0 4px 0 var(--o)) drop-shadow(0 -4px 0 var(--o));
+}
+
+.skills-label { font-family: var(--font-dialog); font-size: 1.25rem; line-height: 1.1; }
+.skills-used { display: grid; gap: 2px; margin-top: 2px; font-weight: 700; line-height: 1.35; }
+.skills-used li { display: flex; gap: 8px; }
+.skills-used .icon { margin-top: 0.35em; }
+.skills-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.skills-foot .skills-hint { min-height: 44px; }
+.skills-hint { display: flex; align-items: center; gap: 8px; font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1; }
+
+.skills-face--back .skills-label { margin: 14px 0 6px; }
+.skills-moves { flex: 1; display: grid; gap: 10px; align-content: start; font-size: 1.0625rem; line-height: 1.4; margin-bottom: 14px; }
+.skills-moves li { padding-left: 18px; position: relative; }
+.skills-moves li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 8px; height: 8px; background: var(--c-edge); }
+.skills-jumps { position: relative; z-index: 4; display: grid; gap: 4px; }
+.skills-jumps a {
+  min-height: 44px; display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1; color: var(--ink); white-space: nowrap;
+}
+.skills-pager { display: none; }
+
+@media (max-width: 899px) { .skills-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 519px) {
+  .skills-cards {
+    --edge-gap: clamp(20px, 5vw, 48px);
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(290px, 76vw);
+    gap: 12px;
+    margin-inline: calc(-1 * var(--edge-gap)); padding: 12px var(--edge-gap); scroll-padding-inline: var(--edge-gap);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .skills-cards::-webkit-scrollbar { display: none; }
+  .skills-card { scroll-snap-align: center; }
+  .skills-pager { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+  .skills-pager button { width: 44px; height: 48px; display: grid; place-items: center; }
+  .skills-pager button[aria-current] { background: var(--paper); box-shadow: 0 4px 0 var(--forest); }
+}
+
+/* ---------- The index ----------
+   A pocket reference: lens and lamps on top, keys on the left, screen on the right. */
+.skills-dex {
+  margin: clamp(48px, 7vw, 80px) var(--px) var(--px);
+  background: var(--moss); color: var(--cream);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 var(--forest), 0 var(--px) 0 var(--forest),
+    calc(-1 * var(--px)) 0 0 var(--forest), var(--px) 0 0 var(--forest),
+    inset 4px 4px 0 rgb(255 255 255 / 0.18), inset -4px -4px 0 rgb(0 0 0 / 0.25);
+}
+.skills-dex-top { display: flex; align-items: center; gap: 16px; padding: 18px clamp(14px, 2.4vw, 28px); background: var(--moss-deep); box-shadow: 0 4px 0 var(--forest); }
+.skills-dex-top h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(0.875rem, 0.6rem + 0.9vw, 1.25rem); line-height: 1.4; }
+@media (max-width: 479px) { .skills-lens { display: none; } }
+@media (max-width: 359px) {
+  .skills-face--back .skills-hint { font-size: 0; }
+  .skills-inline .skills-entry h4 { font-size: 0.8125rem; }
+}
+.skills-dex-top p { margin-left: auto; font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1; white-space: nowrap; }
+.skills-lens {
+  flex: none; width: 28px; height: 28px; margin: 4px; background: var(--water);
+  box-shadow: 0 -4px 0 var(--cream), 0 4px 0 var(--cream), -4px 0 0 var(--cream), 4px 0 0 var(--cream), inset 8px 8px 0 var(--water-lit);
+}
+.skills-dex-tools { padding: 20px clamp(14px, 2.4vw, 28px) 4px; }
+.skills-search { display: flex; align-items: center; height: 52px; background: var(--paper); color: var(--ink); box-shadow: inset 4px 4px 0 var(--cream-dark); }
+.skills-search > .icon { margin: 0 4px 0 16px; }
+.skills-search input {
+  flex: 1; min-width: 0; height: 100%; padding: 0 10px; border: 0; background: none; caret-color: var(--copper);
+  font-family: var(--font-dialog); font-size: 1.5rem;
+}
+.skills-search input::placeholder { color: var(--ink-soft); opacity: 1; }
+.skills-search input:focus-visible { outline: none; }
+.skills-search:focus-within { outline: 4px solid var(--amber); }
+.skills-search button { width: 48px; height: 100%; display: grid; place-items: center; }
+.skills-filters { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 14px; }
+.skills-filters button {
+  min-height: 44px; padding: 0 9px; white-space: nowrap; flex: none;
+  font-family: var(--font-dialog); font-size: 1.25rem; line-height: 1;
+  background: var(--moss-deep); color: var(--cream); box-shadow: 0 4px 0 var(--forest);
+}
+.skills-filters button span { margin-left: 4px; color: var(--amber-soft); }
+.skills-filters button[aria-pressed="true"] { background: var(--amber); color: var(--forest); }
+.skills-filters button[aria-pressed="true"] span { color: inherit; }
+.skills-dex :focus-visible { outline-color: var(--amber); outline-offset: 2px; }
+
+.skills-dex-body { display: grid; gap: 24px; padding: 20px clamp(14px, 2.4vw, 28px) 28px; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-flow: dense; gap: 8px; }
+.skills-grid > li { display: grid; }
+.skills-tile {
+  position: relative; min-height: 84px; padding: 12px 4px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-dialog); font-size: 1.1875rem; line-height: 0.95; text-align: center;
+  background: var(--paper); color: var(--ink); box-shadow: inset -4px -4px 0 var(--cream-deep);
+  touch-action: manipulation;
+}
+.skills-tile > .icon { position: absolute; right: 8px; top: 8px; color: var(--copper); }
+.skills-tile[data-open] { box-shadow: 0 0 0 4px var(--forest), 0 0 0 8px var(--amber); z-index: 1; }
+@media (hover: hover) { .skills-tile:not([data-open]):hover { background: var(--cream-deep); } }
+.skills-legend { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--font-dialog); font-size: 1.25rem; line-height: 1.1; }
+.skills-legend .icon { color: var(--amber-soft); }
+
+.skills-inline { grid-column: 1 / -1; }
+@media (max-width: 519px) { .skills-inline .skills-entry-logo { display: none; } } /* the tile right above shows it */
+.skills-inline .skills-entry { scroll-margin: 100px 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 20px); }
+.skills-entry { background: var(--forest); color: var(--cream); padding: 16px; display: grid; gap: 16px; align-content: start; }
+.skills-entry-head { display: flex; align-items: center; gap: 16px; }
+.skills-entry-logo { flex: none; padding: 8px; background: var(--paper); }
+.skills-entry h4 { font-family: var(--font-display); font-weight: 400; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.skills-entry-head p { font-family: var(--font-dialog); font-size: 1.3125rem; line-height: 1.1; margin-top: 4px; }
+.skills-entry .skills-label { color: var(--amber-soft); margin-bottom: 4px; }
+.skills-entry-text { line-height: 1.45; }
+.skills-close { align-self: flex-start; flex: none; width: 44px; height: 44px; margin: -8px -8px 0 auto; display: grid; place-items: center; }
+.skills-places a { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; color: var(--cream); font-size: 1.0625rem; }
+.skills-certs { display: grid; gap: 6px; line-height: 1.45; }
+
+.skills-empty { display: grid; justify-items: start; gap: 16px; padding: 24px 0; font-family: var(--font-dialog); font-size: 1.5rem; line-height: 1.15; }
+
+/* On a phone the filters are one row to swipe, and the open tile runs into its entry below. */
+@media (max-width: 699px) {
+  .skills-filters {
+    flex-wrap: nowrap; margin-inline: -14px; padding: 4px 14px 10px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .skills-filters::-webkit-scrollbar { display: none; }
+  .skills-filters button { padding-inline: 12px; }
+  .skills-dex-body { padding-top: 10px; }
+}
+@media (max-width: 859px) {
+  .skills-tile[data-open] { background: var(--forest); color: var(--cream); box-shadow: 0 8px 0 var(--forest); }
+  .skills-tile[data-open] > canvas, .skills-tile[data-open] > span[aria-hidden] { background: var(--paper); box-shadow: 0 0 0 4px var(--paper); }
+  .skills-tile[data-open] > .icon { color: var(--amber-soft); }
+}
+@media (min-width: 860px) {
+  .skills-dex-body { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .skills-screen { position: sticky; top: calc(var(--nav-h) + 20px); padding: 12px; background: var(--moss-deep); box-shadow: inset 4px 4px 0 var(--forest); }
+  .skills-screen .skills-entry { min-height: 380px; padding: 20px; }
+  .skills-entry-head { flex-direction: column; align-items: flex-start; }
+}

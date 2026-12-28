@@ -1,0 +1,161 @@
+.contact { padding-bottom: 0; }
+
+/* The post office awning. */
+.contact-awning {
+  position: absolute; inset: 0 0 auto; height: 28px;
+  background: repeating-linear-gradient(90deg, var(--copper) 0 32px, var(--paper) 32px 64px);
+  background-position: 50% 0;
+  box-shadow: inset 0 4px 0 rgb(0 0 0 / 0.25);
+}
+.contact-awning::after {
+  content: ""; position: absolute; inset: 100% 0 auto; height: 8px;
+  background:
+    repeating-linear-gradient(90deg, var(--velvet) 0 4px, transparent 4px 28px, var(--velvet) 28px 32px),
+    repeating-linear-gradient(90deg, var(--copper) 0 32px, var(--paper) 32px 64px);
+  background-position: 50% 0;
+}
+
+.contact-counter { display: grid; gap: 48px; }
+
+/* ---------- Direct lines ---------- */
+.contact-lines { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.contact-lines .btn-row .btn { flex: 1 1 auto; padding-inline: 12px; white-space: nowrap; }
+.contact-lines h3, .contact-post h3 {
+  font-family: var(--font-display); font-size: 0.875rem; font-weight: 400; line-height: 1.5;
+}
+.contact-email { padding: 20px; display: grid; justify-items: start; gap: 10px; }
+.section--dark .contact-book a:not(.btn) { color: var(--ink); }
+.contact-email a {
+  max-width: 100%; min-height: 44px; display: inline-flex; align-items: center;
+  font-family: var(--font-dialog); font-size: clamp(1.4375rem, 6.6vw, 1.875rem); line-height: 1.1;
+  text-decoration-color: var(--copper);
+}
+.contact-book li { border-top: 4px solid var(--cream-deep); }
+.contact-book li a {
+  min-height: 72px; padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px;
+  font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1.15;
+  text-decoration: none;
+}
+.contact-book li a:focus-visible { outline-offset: -4px; }
+.contact-book li span { min-width: 0; overflow-wrap: anywhere; }
+.contact-book li strong { display: block; font-weight: 400; font-size: 1.1875rem; color: var(--ink-soft); }
+.contact-book li .icon { margin-left: auto; color: var(--copper); }
+@media (hover: hover) { .contact-book li a:hover { background: var(--cream); } }
+
+/* ---------- Postcard ---------- */
+.contact-post { min-width: 0; }
+.contact-topics { border: 0; margin: 20px 0 16px; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-topics legend { padding: 0; margin-bottom: 10px; font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1.2; }
+.contact-topics label { position: relative; cursor: pointer; }
+.contact-topics input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.contact-topics span {
+  min-height: 44px; margin: 4px; padding: 0 14px;
+  display: flex; align-items: center;
+  font-family: var(--font-dialog); font-size: 1.375rem; line-height: 1;
+  background: var(--velvet-deep); color: var(--cream);
+  box-shadow: 0 -4px 0 var(--cream-dark), 0 4px 0 var(--cream-dark), -4px 0 0 var(--cream-dark), 4px 0 0 var(--cream-dark);
+}
+.contact-topics input:checked + span {
+  background: var(--amber); color: var(--forest);
+  box-shadow: 0 -4px 0 var(--amber-soft), 0 4px 0 var(--amber-soft), -4px 0 0 var(--amber-soft), 4px 0 0 var(--amber-soft);
+}
+.contact-topics input:focus-visible + span { outline: 4px solid var(--paper); outline-offset: 8px; }
+
+.contact-card { position: relative; padding: 12px; background: var(--paper); color: var(--ink); }
+/* Airmail stripes: two stair-stepped masks, so the colours follow the region. */
+.contact-card::before, .contact-card::after {
+  content: ""; position: absolute; inset: 0;
+  mask-size: 48px 48px; mask-repeat: repeat; image-rendering: pixelated;
+}
+.contact-card::before {
+  background: var(--copper);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v1h-4zM1 1h4v1h-4zM2 2h4v1h-4zM3 3h4v1h-4zM4 4h4v1h-4zM5 5h4v1h-4zM6 6h4v1h-4zM7 7h4v1h-4zM8 8h4v1h-4zM9 9h4v1h-4zM-3 9h4v1h-4zM10 10h4v1h-4zM-2 10h4v1h-4zM11 11h4v1h-4zM-1 11h4v1h-4z'/%3E%3C/svg%3E");
+}
+.contact-card::after {
+  background: var(--moss);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h4v1h-4zM7 1h4v1h-4zM8 2h4v1h-4zM9 3h4v1h-4zM-3 3h4v1h-4zM10 4h4v1h-4zM-2 4h4v1h-4zM11 5h4v1h-4zM-1 5h4v1h-4zM0 6h4v1h-4zM1 7h4v1h-4zM2 8h4v1h-4zM3 9h4v1h-4zM4 10h4v1h-4zM5 11h4v1h-4z'/%3E%3C/svg%3E");
+}
+.contact-card-face { position: relative; z-index: 1; background: var(--paper); padding: 16px; display: grid; gap: 20px; }
+
+.contact-write { min-width: 0; }
+.contact-write label { display: block; font-family: var(--font-dialog); font-size: 1.1875rem; line-height: 1.2; color: var(--ink-soft); }
+.contact-write input, .contact-write textarea {
+  --line: 32px;
+  display: block; width: 100%; margin: 0 0 14px; padding: 0 2px;
+  border: 0; border-radius: 0; appearance: none; resize: none;
+  font-family: var(--font-dialog); font-size: 1.375rem; line-height: var(--line);
+  color: var(--ink); caret-color: var(--copper);
+  background: repeating-linear-gradient(transparent 0 28px, var(--cream-deep) 28px var(--line)) local;
+}
+.contact-write input { height: 44px; padding-top: 12px; background-position: 0 12px; }
+.contact-write textarea { margin-bottom: 0; scrollbar-width: thin; }
+.contact-write :focus-visible { outline-offset: 2px; }
+
+.contact-address { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.contact-address p { flex: 1; min-width: 0; }
+.contact-postage { position: relative; order: 1; }
+.contact-stamp { position: relative; width: 96px; height: 116px; }
+.contact-stamp svg { width: 100%; height: 100%; filter: drop-shadow(4px 4px 0 var(--cream-dark)); }
+.contact-stamp canvas { position: absolute; left: 24px; bottom: 16px; }
+.contact-stamp-paper { fill: #fffaf0; }
+.contact-stamp-sky { fill: var(--water-lit); }
+.contact-stamp-ground { fill: var(--grass); }
+.contact-mark {
+  position: absolute; right: 52px; top: 64px; width: 75px; overflow: hidden;
+  color: var(--ink-soft); opacity: 0.7;
+}
+.contact-mark path { fill: currentColor; }
+.contact-mark svg { width: 156px; height: 75px; max-width: none; }
+.contact-mark span {
+  position: absolute; left: 0; top: 0; width: 75px; height: 75px;
+  display: grid; place-content: center; text-align: center;
+  font-family: var(--font-display); font-size: 0.625rem; line-height: 1.5;
+}
+.contact-mark.is-inked { color: var(--copper-deep); opacity: 1; animation: contact-thump 240ms steps(4); }
+@keyframes contact-thump { from { transform: translateY(-28px) scale(1.5); opacity: 0; } }
+.contact-address p { font-family: var(--font-dialog); font-size: 1.625rem; line-height: 1; }
+.contact-address p span:not(.sr-only) { display: block; padding: 12px 2px 4px; border-bottom: 4px solid var(--cream-deep); }
+
+.contact-send { margin-top: 20px; display: grid; gap: 14px; justify-items: start; }
+.contact-send p { font-family: var(--font-dialog); font-size: 1.3125rem; line-height: 1.2; min-height: 3.6em; max-width: 26rem; }
+.contact-send .btn { margin-left: 0; }
+
+/* ---------- Postbox ---------- */
+.contact-postbox { display: none; position: relative; width: 132px; height: 162px; margin-top: auto; margin-left: 20px; }
+.contact-postbox::after { content: ""; position: absolute; left: -20px; right: -20px; bottom: -6px; height: 6px; background: var(--velvet-deep); }
+.contact-drop {
+  position: absolute; left: 42px; top: -8px; width: 48px; height: 48px; clip-path: inset(0);
+}
+.contact-drop::before {
+  content: ""; position: absolute; inset: 0 0 12px; background: var(--paper); box-shadow: inset 0 0 0 6px var(--amber-soft);
+  transform: translateY(100%); animation: contact-drop 420ms steps(7) both;
+}
+@keyframes contact-drop { from { transform: translateY(-100%); } 40% { transform: none; } to { transform: translateY(134%); } }
+
+/* ---------- Footer ---------- */
+.contact-foot {
+  margin-top: 56px; padding-block: 20px; border-top: 4px solid var(--velvet-deep);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px;
+  font-family: var(--font-dialog); font-size: 1.3125rem;
+}
+.contact-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (min-width: 560px) {
+  .contact-card-face { grid-template-columns: 1.35fr 1fr; padding: 20px; gap: 0; }
+  .contact-write { order: -1; padding-right: 20px; }
+  .contact-address { padding-left: 20px; border-left: 4px solid var(--cream-deep); flex-direction: column; align-items: stretch; }
+  .contact-address p { flex: none; margin-bottom: 20px; }
+  .contact-postage { order: 0; align-self: flex-end; }
+  .contact-mark { right: 40px; top: 24px; width: 156px; }
+  .contact-send { grid-template-columns: auto 1fr; align-items: center; gap: 24px; }
+  .contact-send p { min-height: 2.4em; }
+}
+@media (min-width: 1000px) {
+  .contact-counter { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; }
+  .contact-postbox { display: block; }
+}
+@media (max-width: 479px) {
+  .contact-topics { gap: 8px; }
+  .contact-topics span { padding: 0 10px; font-size: 1.25rem; }
+}
