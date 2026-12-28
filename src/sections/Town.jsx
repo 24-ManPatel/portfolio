@@ -26,7 +26,7 @@ function TitlePlate({ plateRef }) {
   return (
     <div className="frame town-plate" ref={plateRef}>
       <h1 id="town-title">{profile.name}</h1>
-      <p className="town-role">{profile.focus} {profile.role} at {profile.company}</p>
+      <p className="town-role">{profile.role} at {profile.company}</p>
       <p className="town-place">{profile.location}</p>
       <ul className="town-stack" aria-label="Main tools">
         {profile.coreStack.map((name) => (

@@ -7,8 +7,7 @@
 window.PORTFOLIO = {
   profile: {
     name: "Man Patel",
-    role: "Software Developer",
-    focus: "Backend-focused",
+    role: "Full Stack Developer",
     company: "Quido Fintech",
     location: "Ahmedabad, India",
     email: "manpatel240406@gmail.com",
@@ -21,7 +20,7 @@ window.PORTFOLIO = {
     avatar: "avatar-512.png", // square image. null shows the drawn character.
     coreStack: ["Django", "React", "AWS", "Shopify APIs"],
     summary:
-      "Backend-focused software developer with hands-on experience building and maintaining production web applications using Django, React, and AWS, with a focus on Shopify and e-commerce. Comfortable working across the stack, uses AI-assisted tools to work efficiently, and builds side projects in machine learning and AI.",
+      "Full stack developer with hands-on experience building and maintaining production web applications using Django, React, and AWS, with a focus on Shopify and e-commerce. Comfortable working across the stack, uses AI-assisted tools to work efficiently, and builds side projects in machine learning and AI.",
   },
 
   education: {
@@ -315,7 +314,7 @@ window.PORTFOLIO = {
     nodes: {
       hello: {
         lines: [
-          "Hey, I’m Man. I build the backend of Shopify apps at Quido Fintech.",
+          "Hey, I’m Man. I’m a full stack developer, and I build Shopify apps at Quido Fintech.",
           "This town is my portfolio. Every building is a section you can walk into.",
           "So, what brings you here?",
         ],
@@ -410,7 +409,7 @@ window.PORTFOLIO = {
     ],
     finale: {
       foe: "OPEN ROLE",
-      intro: "The road ends at an OPEN ROLE. It’s looking for a backend-focused developer. Your call.",
+      intro: "The road ends at an OPEN ROLE. It’s looking for a full stack developer. Your call.",
     },
   },
 
